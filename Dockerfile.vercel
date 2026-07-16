@@ -1,0 +1,3 @@
+# Vercel container entrypoint for httpbin.
+# This image already runs an HTTP server compatible with Vercel's container runtime.
+FROM kennethreitz/httpbin

@@ -1,28 +1,38 @@
-# httpbin on Vercel
+# httpbin on Vercel (Docker)
 
-This repository deploys [httpbin](https://httpbin.org/) as a Python serverless function on Vercel.
+This project deploys `httpbin` to Vercel using a container image.
 
-## Project structure
+## Files
 
-- `api/index.py`: Vercel function entrypoint exposing the httpbin WSGI app.
-- `requirements.txt`: Python dependencies for the deployment.
-- `vercel.json`: Runtime and route configuration.
+- `Dockerfile.vercel`: Vercel container entrypoint (required filename)
+- `vercel.json`: Minimal project config; Vercel auto-routes traffic to the container image
 
 ## Deploy
 
-1. Import this repository into Vercel.
-2. Keep the default framework setting as **Other**.
-3. Deploy.
+1. Install Vercel CLI:
 
-All paths are routed to the function, so endpoints like `/get`, `/post`, and `/status/418` work after deployment.
+	```bash
+	npm i -g vercel
+	```
 
-## Local test (optional)
+2. Deploy from this directory:
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -c "from httpbin.core import app; app.run(port=8000)"
+	```bash
+	vercel deploy
+	```
+
+3. Test endpoints, for example:
+
+	- `/get`
+	- `/anything`
+	- `/headers`
+
+## Local test
+
+Run with Vercel + Docker:
+
+```bash
+vercel dev
 ```
 
-Then browse to http://127.0.0.1:8000/get.
+This requires Docker Desktop (or Docker Engine) running locally.
